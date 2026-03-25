@@ -1,0 +1,246 @@
+/* ====== LAYOUT ====== */
+.exp-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  flex: 1;
+  min-height: 0;
+  height: calc(100vh - 65px);
+}
+
+.canvas-area {
+  position: relative;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.sim-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-overlay-info {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.info-chip {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 50px;
+  border: 1.5px solid;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  font-family: 'Orbitron', monospace;
+}
+
+/* ====== CONTROLS PANEL ====== */
+.controls-panel {
+  background: var(--surface);
+  border-right: 1px solid rgba(255,255,255,0.07);
+  padding: 20px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--text);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ====== CONTROL GROUP ====== */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ctrl-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+/* ====== SLIDER ====== */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cc, #00f5ff);
+  box-shadow: 0 0 10px var(--cc, #00f5ff);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.slider:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ====== READOUT GRID ====== */
+.readout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.readout {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ro-label { font-size: 0.7rem; color: var(--text-dim); font-weight: 700; }
+.ro-val { font-size: 0.95rem; font-weight: 900; font-family: 'Orbitron', monospace; }
+
+/* ====== BUTTONS ====== */
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  flex: 1;
+  padding: 11px 10px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: all 0.2s;
+}
+
+.ctrl-btn.primary {
+  background: var(--cc, #00f5ff);
+  color: #000;
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--cc, #00f5ff) 40%, transparent);
+}
+.ctrl-btn.primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.ctrl-btn.secondary {
+  background: rgba(255,255,255,0.07);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.ctrl-btn.secondary:hover { background: rgba(255,255,255,0.12); }
+
+/* ====== FACT BOX ====== */
+.fact-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: auto;
+}
+.fact-title { font-size: 0.85rem; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+.fact-box p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ====== TOGGLE ====== */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.toggle-label { font-size: 0.85rem; font-weight: 700; color: var(--text-dim); }
+.toggle-btn {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-dim);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.2s;
+}
+.toggle-btn.on {
+  background: color-mix(in srgb, var(--cc) 20%, transparent);
+  color: var(--cc);
+  border-color: var(--cc);
+}
+
+/* ====== WAVE LEGEND ====== */
+.wave-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ====== MEDIUM BUTTONS ====== */
+.medium-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.medium-btn {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-dim);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.2s;
+}
+.medium-btn.active {
+  background: rgba(255,255,255,0.1);
+  border-color: currentColor;
+}
+
+/* ====== MODE SWITCHER ====== */
+.mode-switcher {
+  display: flex;
+  gap: 6px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 4px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: transparent;
+  color: var(--text-dim);
+  transition: all 0.2s;
+}
+.mode-btn.active {
+  background: var(--cc, #00f5ff);
+  color: #000;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 700px) {
+  .exp-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+    height: auto;
+  }
+  .controls-panel {
+    height: auto;
+    border-right: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+}

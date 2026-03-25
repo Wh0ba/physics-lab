@@ -1,0 +1,221 @@
+/* ── Layout tweak: atom needs a taller element list ── */
+.atom-layout {
+	/* inherits exp-layout grid */
+}
+
+/* ── Element config bar (bottom of canvas) ── */
+.atom-config-bar {
+	position: absolute;
+	bottom: 14px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	justify-content: center;
+	max-width: 90%;
+}
+
+.shell-pill {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	padding: 5px 12px;
+	backdrop-filter: blur(8px);
+	min-width: 42px;
+}
+
+.shell-pill-name {
+	font-family: "Orbitron", monospace;
+	font-size: 0.65rem;
+	color: rgba(255, 255, 255, 0.4);
+	font-weight: 700;
+	letter-spacing: 1px;
+}
+
+.shell-pill-count {
+	font-family: "Orbitron", monospace;
+	font-size: 1rem;
+	font-weight: 900;
+	line-height: 1;
+	margin-top: 2px;
+}
+
+/* ── Search input ── */
+.atom-search {
+	width: 100%;
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	padding: 10px 14px;
+	color: var(--text);
+	font-family: "Tajawal", sans-serif;
+	font-size: 0.9rem;
+	font-weight: 600;
+	outline: none;
+	transition: border-color 0.2s;
+	direction: rtl;
+}
+.atom-search:focus {
+	border-color: rgba(0, 245, 255, 0.4);
+	background: rgba(255, 255, 255, 0.07);
+}
+.atom-search::placeholder {
+	color: var(--text-dim);
+}
+
+/* ── Element list ── */
+.element-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-height: 220px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+	padding-right: 2px;
+}
+
+.element-row {
+	display: grid;
+	grid-template-columns: 24px 32px 1fr auto;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	background: rgba(255, 255, 255, 0.03);
+	text-align: right;
+	transition: all 0.18s;
+	cursor: pointer;
+}
+
+.element-row:hover {
+	background: rgba(255, 255, 255, 0.07);
+	border-color: var(--ec, rgba(255, 255, 255, 0.15));
+}
+
+.element-row.active {
+	background: color-mix(in srgb, var(--ec, #00f5ff) 12%, transparent);
+	border-color: var(--ec, #00f5ff);
+}
+
+.el-z {
+	font-family: "Orbitron", monospace;
+	font-size: 0.65rem;
+	color: var(--text-dim);
+	text-align: left;
+}
+
+.el-symbol {
+	font-family: "Orbitron", monospace;
+	font-size: 0.9rem;
+	font-weight: 900;
+	text-align: left;
+}
+
+.el-name {
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--text);
+}
+
+.el-cat {
+	font-size: 0.65rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.no-results {
+	text-align: center;
+	color: var(--text-dim);
+	font-size: 0.85rem;
+	padding: 16px;
+}
+
+/* ── Info card ── */
+.atom-info-card {
+	border: 1px solid;
+	border-radius: 14px;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.aic-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 14px;
+}
+
+.aic-symbol {
+	font-family: "Orbitron", monospace;
+	font-size: 2rem;
+	font-weight: 900;
+	line-height: 1;
+	text-shadow: 0 0 20px currentColor;
+}
+
+.aic-name {
+	font-size: 1rem;
+	font-weight: 900;
+	color: var(--text);
+}
+
+.aic-name-en {
+	font-size: 0.75rem;
+	color: var(--text-dim);
+	font-weight: 600;
+	margin-top: 2px;
+}
+
+.aic-grid {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 0;
+}
+
+.aic-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 5px 14px;
+	font-size: 0.78rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.aic-row span:first-child {
+	color: var(--text-dim);
+	font-weight: 600;
+}
+
+.aic-row span:last-child {
+	font-weight: 800;
+	font-family: "Orbitron", monospace;
+	font-size: 0.75rem;
+}
+
+.aic-row.full {
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 3px;
+}
+
+.aic-row.full span:first-child {
+	align-self: flex-start;
+}
+
+/* ── Scrollbar for element list ── */
+.element-list::-webkit-scrollbar {
+	width: 4px;
+}
+.element-list::-webkit-scrollbar-track {
+	background: transparent;
+}
+.element-list::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 4px;
+}
